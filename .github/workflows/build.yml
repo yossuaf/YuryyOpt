@@ -1,0 +1,27 @@
+name: Build YuryyOpt
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install customtkinter psutil requests pillow pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller --noconsole --onefile --uac-admin YuryyOpt.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: YuryyOpt
+          path: dist/YuryyOpt.exe
